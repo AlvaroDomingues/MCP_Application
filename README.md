@@ -1,180 +1,178 @@
-```md
 # MCP Estoque Demo
 
-Aplicação simples e didática em **Python** para demonstrar o funcionamento do **Model Context Protocol (MCP)**.
+Aplicação simples e didática em **Python** para demonstrar o funcionamento do
+**Model Context Protocol (MCP)**.
 
-O projeto simula um assistente de IA que precisa consultar o estoque de uma loja. Em vez de acessar diretamente o banco de dados ou implementar integrações específicas, o assistente utiliza um **servidor MCP**, que expõe uma ferramenta de consulta de estoque de forma padronizada.
+O projeto simula um assistente de IA que precisa consultar o estoque de uma
+loja. Em vez de acessar diretamente o banco de dados ou implementar integrações
+específicas, o assistente utiliza um **servidor MCP**, que expõe uma ferramenta
+de consulta de estoque de forma padronizada.
 
-O objetivo é demonstrar como o MCP permite que modelos de IA descubram e utilizem ferramentas externas através de um protocolo comum.
+O objetivo é demonstrar como o MCP permite que modelos de IA descubram e
+utilizem ferramentas externas por meio de um protocolo comum.
 
----
+## Contexto do problema
 
-# Contexto do problema
+Imagine uma empresa que deseja adicionar um assistente de IA ao seu sistema de
+estoque. Esse assistente precisa responder perguntas como:
 
-Imagine uma empresa que deseja adicionar um assistente de IA ao seu sistema de estoque. Esse assistente precisa responder perguntas como:
+* Quantas unidades de Notebook existem?
 
-- Quantas unidades de Notebook existem?
-- O produto Mouse está disponível?
-- Qual a quantidade de Monitores em estoque?
+* O produto Mouse está disponível?
 
-Uma abordagem tradicional faria com que o modelo de IA acessasse diretamente o banco de dados ou utilizasse uma API criada especificamente para ele.
+* Qual a quantidade de Monitores em estoque?
 
-Essa solução apresenta alguns problemas:
+Uma abordagem tradicional faria com que o modelo de IA acessasse diretamente o
+banco de dados ou consumisse uma API criada especificamente para ele.
 
-- forte acoplamento entre a IA e o sistema;
-- necessidade de desenvolver integrações específicas para diferentes modelos de IA;
-- maior custo de manutenção;
-- dificuldade para reutilizar a mesma integração em outros clientes ou aplicações.
+Embora essa abordagem funcione, ela apresenta alguns problemas:
 
----
+* Forte acoplamento entre o modelo de IA e o sistema.
 
-# Solução proposta
+* Necessidade de criar integrações específicas para diferentes modelos de IA.
 
-Neste projeto, o problema é resolvido utilizando o **Model Context Protocol (MCP)**.
+* Maior custo de manutenção.
 
-O sistema de estoque disponibiliza uma ferramenta chamada **consultar_estoque** através de um servidor MCP.
+* Baixa reutilização das integrações.
 
-O cliente MCP (representando o assistente de IA):
+* Dificuldade para substituir o modelo de IA futuramente.
 
-1. inicia uma sessão com o servidor;
-2. descobre automaticamente quais ferramentas estão disponíveis;
-3. chama a ferramenta `consultar_estoque`;
-4. recebe uma resposta estruturada;
-5. apresenta o resultado ao usuário.
+## Solução proposta
 
-Dessa forma, o modelo de IA não precisa conhecer como o sistema interno funciona. Ele apenas utiliza as ferramentas disponibilizadas pelo protocolo.
+Neste projeto, o problema é resolvido utilizando o
+**Model Context Protocol (MCP)**.
 
----
+O sistema de estoque disponibiliza uma ferramenta chamada
+`consultar_estoque` por meio de um servidor MCP.
 
-# Por que utilizar o MCP?
+O cliente MCP, representando o assistente de IA:
 
-O **Model Context Protocol (MCP)** foi criado para padronizar a comunicação entre modelos de IA e ferramentas externas.
+1. Inicia uma sessão com o servidor.
+2. Descobre automaticamente quais ferramentas estão disponíveis.
+3. Chama a ferramenta `consultar_estoque`.
+4. Recebe uma resposta estruturada.
+5. Apresenta o resultado ao usuário.
 
-Enquanto protocolos como HTTP e TCP são responsáveis pelo transporte e comunicação entre aplicações, o MCP atua em um nível mais alto, definindo uma forma padronizada para que modelos de IA descubram, invoquem e utilizem recursos disponibilizados por outros sistemas.
+Dessa forma, o modelo de IA não precisa conhecer como o sistema foi
+implementado. Ele apenas utiliza as ferramentas disponibilizadas pelo protocolo.
 
-Neste cenário, o MCP foi escolhido porque resolve exatamente o problema da interoperabilidade entre um assistente de IA e um sistema de estoque.
+## Por que utilizar o MCP?
 
----
+O **Model Context Protocol (MCP)** foi criado para padronizar a comunicação
+entre modelos de IA e ferramentas externas.
 
-# Por que o MCP é a melhor solução para este problema?
+Enquanto protocolos como **TCP** e **HTTP** são responsáveis pelo transporte e
+comunicação entre aplicações, o MCP atua em uma camada superior, definindo uma
+forma padronizada para que modelos de IA descubram, invoquem e utilizem
+ferramentas disponibilizadas por outros sistemas.
 
-O MCP oferece diversas vantagens em relação a integrações tradicionais:
+Neste cenário, o MCP foi escolhido porque resolve exatamente o problema da
+interoperabilidade entre um assistente de IA e um sistema de estoque.
 
-- **Padronização:** define uma interface comum para disponibilizar ferramentas aos modelos de IA.
-- **Baixo acoplamento:** o cliente não precisa conhecer detalhes da implementação do sistema.
-- **Reutilização:** o mesmo servidor MCP pode ser utilizado por diferentes modelos de IA ou clientes.
-- **Escalabilidade:** novas ferramentas podem ser adicionadas ao servidor sem alterar o cliente.
-- **Descoberta automática:** o cliente pode listar dinamicamente as ferramentas disponíveis antes de utilizá-las.
-- **Facilidade de manutenção:** alterações internas do sistema não exigem mudanças na forma como o cliente consome a ferramenta.
+## Por que o MCP é a melhor solução?
 
-Essas características tornam o MCP especialmente adequado para aplicações que integram modelos de IA com sistemas corporativos, bancos de dados, APIs e outras fontes de informação.
+O MCP oferece diversas vantagens em relação às integrações tradicionais:
 
----
+* **Padronização:** define uma interface única para disponibilizar ferramentas
+  aos modelos de IA.
 
-# Estrutura do projeto
+* **Baixo acoplamento:** o cliente não precisa conhecer detalhes internos da
+  aplicação.
 
-```
+* **Reutilização:** o mesmo servidor MCP pode ser utilizado por diferentes
+  modelos de IA.
 
-mcp-estoque-demo/
-├── server.py
-├── client.py
-├── requirements.txt
-└── README.md
+* **Escalabilidade:** novas ferramentas podem ser adicionadas sem alterar o
+  cliente.
 
-```
+* **Descoberta automática:** o cliente pode identificar dinamicamente quais
+  ferramentas estão disponíveis.
 
----
+* **Facilidade de manutenção:** mudanças internas no sistema não afetam a
+  comunicação com o cliente.
 
-# Como funciona
+Essas características tornam o MCP especialmente adequado para aplicações que
+integram modelos de IA com bancos de dados, APIs, sistemas corporativos e outras
+fontes de informação.
 
-O fluxo de comunicação ocorre da seguinte forma:
+## Estrutura do projeto
 
-1. O cliente inicia o servidor MCP utilizando o transporte **stdio**.
-2. O servidor registra e disponibiliza a ferramenta `consultar_estoque`.
-3. O cliente estabelece uma sessão MCP.
-4. O cliente solicita a lista de ferramentas disponíveis.
-5. O cliente invoca a ferramenta `consultar_estoque`.
-6. O servidor consulta um banco de dados simulado (dicionário em memória).
-7. O servidor retorna uma resposta estruturada.
-8. O cliente interpreta a resposta e apresenta o resultado ao usuário.
+* `client.py`: cliente MCP que inicia a sessão e chama a ferramenta.
 
-Fluxo simplificado:
+* `server.py`: servidor MCP que expõe a ferramenta `consultar_estoque`.
 
-```
+* `requirements.txt`: dependência do SDK oficial do MCP para Python.
 
-Usuário
-│
-▼
-Cliente MCP
-│
-▼
-Servidor MCP
-│
-▼
-consultar_estoque()
-│
-▼
-Banco de dados em memória
+* `README.md`: documentação didática do projeto.
 
-```
+## Arquitetura da solução
 
----
+Fluxo em alto nível:
 
-# Componentes
+1. **Usuário** faz uma pergunta sobre o estoque.
+2. **Cliente MCP** representa o assistente de IA.
+3. **Servidor MCP** expõe ferramentas disponíveis para o cliente.
+4. **Ferramenta** **`consultar_estoque`** consulta o estoque em memória.
+5. **Cliente MCP** apresenta a resposta ao usuário.
 
-## `server.py`
+## Fluxo de funcionamento
 
-Cria um servidor MCP utilizando **FastMCP**.
+1. Usuário faz uma pergunta.
+2. Cliente MCP inicia uma sessão.
+3. Cliente descobre as ferramentas disponíveis.
+4. Cliente chama `consultar_estoque()`.
+5. Servidor consulta o estoque.
+6. Servidor retorna uma resposta estruturada.
+7. Cliente apresenta o resultado ao usuário.
 
-O servidor disponibiliza a ferramenta:
+## Componentes
 
-```
+### `server.py`
 
-consultar_estoque(produto)
+Responsável por criar o servidor MCP utilizando **FastMCP**.
 
-````
+O servidor expõe a ferramenta `consultar_estoque(produto)`, que recebe o nome
+de um produto e retorna sua quantidade disponível.
 
-Essa ferramenta recebe o nome de um produto e retorna sua quantidade em estoque.
-
----
-
-## `client.py`
+### `client.py`
 
 Representa o assistente de IA.
 
-O cliente:
+O cliente é responsável por:
 
-- inicia o servidor MCP;
-- abre uma sessão MCP;
-- descobre as ferramentas disponíveis;
-- chama `consultar_estoque`;
-- recebe uma resposta estruturada;
-- exibe a informação ao usuário.
+* iniciar o servidor MCP;
 
----
+* abrir uma sessão MCP;
 
-# Requisitos
+* listar as ferramentas disponíveis;
 
-- Python 3.10 ou superior
-- SDK oficial do MCP para Python
+* chamar `consultar_estoque`;
 
----
+* receber a resposta estruturada;
 
-# Instalação
+* apresentar o resultado ao usuário.
 
-Crie e ative um ambiente virtual:
+## Requisitos
+
+* Python 3.10 ou superior
+
+* SDK oficial do MCP para Python
+
+## Instalação
+
+Crie um ambiente virtual:
 
 ```bash
 python -m venv .venv
-````
+```
 
-### Windows (PowerShell)
+No Windows PowerShell:
 
-```bash
+```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-### Linux/macOS
+No Linux/macOS:
 
 ```bash
 source .venv/bin/activate
@@ -186,9 +184,7 @@ Instale as dependências:
 pip install -r requirements.txt
 ```
 
----
-
-# Execução
+## Execução
 
 Consultar o produto padrão:
 
@@ -202,52 +198,55 @@ Consultar outro produto:
 python client.py mouse
 ```
 
----
+## Exemplo de saída
 
-# Exemplo de saída
+Ferramentas encontradas:
 
-```text
-Ferramentas expostas pelo servidor MCP:
-- consultar_estoque
+* `consultar_estoque`
 
-Usuário:
-Temos "mouse" em estoque?
+Pergunta do usuário:
 
-Assistente:
-Vou consultar o servidor MCP da loja...
+> Temos "mouse" em estoque?
 
-Resposta estruturada recebida do MCP:
+Resposta estruturada recebida do servidor MCP:
 
+```json
 {
   "produto": "mouse",
   "encontrado": true,
   "quantidade": 25,
-  "mensagem": "Temos 25 unidade(s) de 'mouse' em estoque."
+  "mensagem": "Temos 25 unidade(s) de mouse em estoque."
 }
-
-Assistente:
-Temos 25 unidade(s) de "mouse" em estoque.
 ```
 
----
+Resposta final do assistente:
 
-# Produtos disponíveis
+> Temos 25 unidade(s) de "mouse" em estoque.
 
-* notebook
-* mouse
-* teclado
-* monitor
-* cadeira
+## Produtos disponíveis
 
----
+* Notebook: 12 unidades
 
-# Observações
+* Mouse: 25 unidades
 
-Este projeto foi desenvolvido com fins exclusivamente didáticos.
+* Teclado: 18 unidades
 
-Não foram utilizados banco de dados real, autenticação, interface gráfica, servidor web ou persistência de dados, pois o objetivo é demonstrar apenas o fluxo mínimo de comunicação entre um **cliente MCP** e um **servidor MCP**.
+* Monitor: 7 unidades
 
-Apesar da simplicidade do exemplo, a arquitetura apresentada é semelhante à utilizada em aplicações reais, nas quais modelos de IA interagem com sistemas externos através do **Model Context Protocol**, promovendo padronização, desacoplamento e reutilização das integrações.
+* Cadeira: 15 unidades
 
-```
-```
+## Conclusão
+
+Este projeto foi desenvolvido com finalidade exclusivamente didática.
+
+Ele demonstra, de forma simples, como um cliente MCP pode descobrir e utilizar
+ferramentas disponibilizadas por um servidor MCP, sem conhecer detalhes internos
+da implementação.
+
+Embora utilize apenas um dicionário em memória como fonte de dados, a mesma
+arquitetura pode ser aplicada em cenários reais, nos quais o servidor MCP acessa
+bancos de dados, APIs, sistemas ERP, CRMs, serviços em nuvem ou qualquer outra
+fonte de informação.
+
+Esse desacoplamento entre o modelo de IA e os sistemas externos é justamente um
+dos principais benefícios oferecidos pelo **Model Context Protocol**.
